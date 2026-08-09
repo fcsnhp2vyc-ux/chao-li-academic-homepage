@@ -10,8 +10,11 @@ import tseslint from "typescript-eslint";
 const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
+    ".vercel/**",
+    ".output/**",
     "dist/**",
     "out/**",
+    "work/**",
     "build/**",
     "next-env.d.ts",
   ]),

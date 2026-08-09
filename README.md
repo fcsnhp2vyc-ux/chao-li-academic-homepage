@@ -2,7 +2,7 @@
 
 V0.1 – Academic Homepage MVP
 
-A content-driven academic website for Chao Li / 李超. The site is responsive, accessible, SEO-ready, and structured so that routine updates happen in `data/` rather than in page components.
+A public, content-driven academic website for Chao Li / 李超, built with Next.js, TypeScript, React, and maintainable CSS. The repository is configured for GitHub-based maintenance and automatic Vercel deployments.
 
 ## Pages
 
@@ -17,7 +17,12 @@ A content-driven academic website for Chao Li / 李超. The site is responsive, 
 
 ## Local development
 
-Requirements: Node.js 22.13 or newer and pnpm 11.
+Requirements:
+
+- Node.js 22.13 or newer
+- pnpm 11
+
+Install dependencies and start the local site:
 
 ```bash
 pnpm install
@@ -26,21 +31,24 @@ pnpm dev
 
 Open `http://localhost:3000`.
 
-Create a production build with:
+Production checks:
 
 ```bash
+pnpm typecheck
+pnpm lint
+pnpm test
 pnpm build
 ```
 
-Run the build and HTML checks with:
+Preview the production build locally:
 
 ```bash
-pnpm test
+pnpm start
 ```
 
 ## Content architecture
 
-All maintainable academic content lives in `data/`:
+Routine academic updates belong in `data/`; page components should not contain personal records.
 
 | File | Purpose |
 | --- | --- |
@@ -54,22 +62,20 @@ All maintainable academic content lives in `data/`:
 | `data/content-needs.ts` | Checklist of missing real-world materials |
 | `data/types.ts` | Shared TypeScript content models |
 
-The `en`-first structure and centralized navigation are ready for a future Chinese content layer without changing the page layout.
-
 ## Update personal profile
 
-Edit `data/profile.ts`.
+Edit `data/profile.ts`:
 
-1. Replace every bracketed placeholder.
+1. Replace the bracketed placeholders.
 2. Add real Google Scholar, ORCID, GitHub, and email values.
 3. Add `public/images/profile.jpg`.
 4. Set `profile.profilePhoto.available` to `true`.
 
-The site only creates external links when a value is a valid public URL, so placeholder links are not broken or accidentally published as fake destinations.
+Placeholder URLs are rendered as inactive labels rather than broken external links.
 
 ## Add a publication
 
-Add a new object to the `publications` array in `data/publications.ts`. Use a stable, unique `id`.
+Add an object to the `publications` array in `data/publications.ts`:
 
 ```ts
 {
@@ -96,25 +102,23 @@ Add a new object to the `publications` array in `data/publications.ts`. Use a st
 }
 ```
 
-Enter `Chao Li` as a separate author item so the interface can highlight the name automatically. Set `selected: true` to include the paper on the home page and in Selected Publications.
+Enter `Chao Li` as a separate author item so the site highlights the name automatically. Set `selected: true` to include the record on the home page.
 
 ## Add a project
 
-Add a new object to `data/projects.ts`. Include its time, role, description, methods, outputs, related publication IDs, and image paths. Set `selected: true` to show it on the home page.
-
-Relationships use stable publication IDs from `data/publications.ts`; no page component needs editing.
+Add an object to `data/projects.ts`. Include a stable ID, time, role, description, methods, outputs, related publication IDs, and image paths. Set `selected: true` to include the project on the home page.
 
 ## Replace the CV
 
-1. Add the PDF at `public/cv/Chao_Li_CV.pdf`.
-2. In `data/profile.ts`, set `profile.cv.available` to `true`.
+1. Add `public/cv/Chao_Li_CV.pdf`.
+2. Set `profile.cv.available` to `true` in `data/profile.ts`.
 3. Update `profile.cv.updated`.
 
-Until the PDF is present, Download CV buttons remain visibly disabled instead of leading to a broken file.
+Until the PDF exists, Download CV buttons remain disabled instead of linking to a missing file.
 
 ## Add research images
 
-Use these folders:
+Use these paths:
 
 ```text
 public/images/profile.jpg
@@ -122,36 +126,42 @@ public/images/research/
 public/images/projects/
 ```
 
-Update the corresponding image path and `available` flag in `data/profile.ts` or `data/research.ts`. Add project image paths in `data/projects.ts`.
+Update the corresponding path and `available` flag in the relevant data file. Always provide meaningful alt text.
 
-Recommended formats: optimized JPG or WebP, at least 1200 px wide for research figures and 800 × 1000 px or larger for the profile portrait. Always provide meaningful alt text.
+## SEO and production URL
 
-## SEO and site URL
+The site includes page metadata, author and keyword fields, Open Graph image, favicon, sitemap, and robots rules.
 
-The title, description, author, keywords, Open Graph metadata, favicon, sitemap, and robots rules are configured. For production, set:
+Set this Vercel environment variable to the final production domain:
 
 ```text
-NEXT_PUBLIC_SITE_URL=https://your-domain.example
+NEXT_PUBLIC_SITE_URL=https://your-project.vercel.app
 ```
 
-This makes canonical Open Graph, sitemap, and robots URLs use the final domain.
+If a custom domain is added later, update the same variable to that domain and redeploy.
 
-## Deploy
+## GitHub workflow
 
-### Vercel through GitHub
+After connecting the repository to GitHub:
 
-1. Create a GitHub repository and push this project.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Use Node.js 22 or newer.
-4. Set `NEXT_PUBLIC_SITE_URL` to the final Vercel or custom-domain URL.
-5. Keep the version-controlled build settings from `vercel.json` and deploy.
-6. Confirm `/sitemap.xml`, `/robots.txt`, `/publications`, and `/cv`.
+```bash
+git add .
+git commit -m "Update academic content"
+git push origin main
+```
 
-The project uses vinext’s documented Nitro adapter for Vercel. `vercel.json` runs `pnpm build:vercel`; Vercel CI automatically selects Nitro’s Vercel preset and emits the standard Build Output API structure. The included Sites configuration remains the primary zero-config deployment path for this V0.1.
+Vercel watches the `main` branch. Every push triggers a new deployment; a successful deployment automatically updates the public production website.
 
-### Sites deployment
+## Deploy to Vercel
 
-The included `.openai/hosting.json` and Vite integration allow the same repository to be published directly with Sites after a successful production build.
+1. Push this repository to GitHub.
+2. In Vercel, select **Add New → Project**.
+3. Import the GitHub repository.
+4. Keep the detected framework as **Next.js**.
+5. Add `NEXT_PUBLIC_SITE_URL` with the final public URL.
+6. Deploy.
+
+No authentication, database, CMS, or private access gate is included in the website. Vercel project protection must remain disabled for the production deployment so all visitors can access it without signing in.
 
 ## Before publishing real content
 

@@ -6,7 +6,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = await getSiteUrl();
+  const siteUrl = getSiteUrl();
 
   return {
     metadataBase: new URL(siteUrl),

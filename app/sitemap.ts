@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { navigation } from "@/data/profile";
 import { getSiteUrl } from "@/lib/site-url";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = await getSiteUrl();
+export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = getSiteUrl();
 
   return navigation.map((item) => ({
     url: new URL(item.href, siteUrl).toString(),
