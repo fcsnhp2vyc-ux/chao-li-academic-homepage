@@ -4,6 +4,13 @@ V0.1 – Academic Homepage MVP
 
 A public, content-driven academic website for Chao Li / 李超, built with Next.js, TypeScript, React, and maintainable CSS. The repository is configured for GitHub-based maintenance and automatic Vercel deployments.
 
+## Live deployment
+
+- Website: <https://chao-li-academic-homepage.vercel.app>
+- Repository: <https://github.com/fcsnhp2vyc-ux/chao-li-academic-homepage>
+
+The production website is public and does not require a ChatGPT, OpenAI, GitHub, or Vercel login.
+
 ## Pages
 
 - Home
