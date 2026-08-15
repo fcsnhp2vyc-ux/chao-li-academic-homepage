@@ -7,7 +7,7 @@ import { researchThemes } from "@/data/research";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Research themes in evacuation modelling, adaptive guidance, underground safety, VR, and eye tracking.",
+  description: "Research themes in pedestrian evacuation modelling, underground safety, evacuation networks, and virtual-reality experiments.",
 };
 
 export default function ResearchPage() {
@@ -16,7 +16,7 @@ export default function ResearchPage() {
       <PageIntro
         eyebrow="Research"
         title="Four themes. One safety challenge."
-        description="The research is organised by connected questions rather than a simple project list: how people move, decide, and respond to guidance in complex evacuation environments."
+        description="The research is organised by connected questions: how people move, respond, and evacuate through buildings, metro stations, and deep underground environments."
       />
 
       <section className="content-section surface">

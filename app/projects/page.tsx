@@ -14,7 +14,7 @@ export default function ProjectsPage() {
       <PageIntro
         eyebrow="Projects"
         title="Research questions in practice."
-        description="Project cards bring together context, role, methods, outputs, related publications, and future image assets."
+        description="Five funded projects cover underground evacuation networks, visual conditions, urban evacuation, subway-station safety, and emergency-platform research."
       />
       <section className="content-section surface">
         <div className="container project-list">

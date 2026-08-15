@@ -18,7 +18,7 @@ export function ProfilePhoto() {
           <span>[PROFILE PHOTO]</span>
         </div>
       )}
-      <p className="portrait-caption">Researcher · Modeller · Experimentalist</p>
+      <p className="portrait-caption">Evacuation Researcher · Modeller · Experimentalist</p>
     </div>
   );
 }

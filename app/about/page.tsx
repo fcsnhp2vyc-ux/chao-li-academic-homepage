@@ -14,7 +14,7 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About"
         title="Research shaped by people, places, and movement."
-        description="A concise introduction to Chao Li’s academic background and research interests."
+        description="Academic background and research interests in pedestrian evacuation, computational modelling, and underground-space safety."
       />
 
       <section className="content-section surface">

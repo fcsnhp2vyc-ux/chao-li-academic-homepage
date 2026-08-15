@@ -14,7 +14,7 @@ export default function PublicationsPage() {
       <PageIntro
         eyebrow="Publications"
         title="Publications and scholarly outputs."
-        description="Publication records support article, PDF, code, data, and BibTeX links. Chao Li’s name is highlighted automatically when it is entered as a separate author."
+        description="Nineteen journal and conference publications on pedestrian evacuation, behavioural modelling, fire safety, underground spaces, and evacuation experiments."
       />
 
       <section className="content-section surface">

@@ -59,7 +59,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Selected publications"
             title="Representative scholarly work"
-            description="Selected records are managed in data/publications.ts and will populate automatically when publication details are provided."
+            description="Selected work spans full-scale subway-station experiments, coupled evacuation modelling, immersive virtual reality, and underground-space safety."
             link={{ href: "/publications", label: "All publications" }}
           />
           <PublicationList items={selectedPublications.slice(0, 5)} compact />
@@ -93,7 +93,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Selected research projects"
             title="Work in context"
-            description="Projects connect research questions with concrete methods and outputs."
+            description="Funded projects connect evacuation research with underground-space design, visual conditions, and disaster-response planning."
             link={{ href: "/projects", label: "View all projects" }}
           />
           <div className="project-preview-grid">

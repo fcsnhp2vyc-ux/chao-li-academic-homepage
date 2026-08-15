@@ -85,7 +85,7 @@ export default function CvPage() {
                   <time>{award.year}</time>
                   <div>
                     <h3>{award.title}</h3>
-                    <p>{award.organization}</p>
+                    {award.organization ? <p>{award.organization}</p> : null}
                   </div>
                 </article>
               ))}

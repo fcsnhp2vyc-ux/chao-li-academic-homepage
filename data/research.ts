@@ -2,21 +2,25 @@ import type { ResearchTheme } from "./types";
 
 export const researchThemes: ResearchTheme[] = [
   {
-    id: "adaptive-guidance",
+    id: "evacuation-networks",
     number: "01",
-    title: "Adaptive Dynamic Evacuation Guidance",
-    shortTitle: "Dynamic Guidance",
+    title: "Evacuation Networks & Sub-Safety Zones",
+    shortTitle: "Network & Safe-zone Design",
     summary:
-      "Adaptive guidance strategies that respond to changing crowd and hazard conditions during evacuation.",
+      "Evacuation-network and sub-safety-zone design for multi-level, deep underground environments.",
     question:
-      "How can route guidance update in real time while remaining safe, understandable, and robust under uncertainty?",
-    methods: ["Dynamic path planning", "Real-time simulation", "Decision modelling"],
+      "How can evacuation networks, transfer spaces, and temporary safe zones be configured to improve safety in complex underground systems?",
+    methods: ["Evacuation network design", "Node-importance analysis", "Sub-safety-zone planning"],
     figure: {
-      src: "/images/research/adaptive-guidance.jpg",
-      alt: "Representative figure for adaptive evacuation guidance",
+      src: "/images/research/evacuation-networks.jpg",
+      alt: "Representative figure for evacuation-network and sub-safety-zone research",
       available: false,
     },
-    relatedPublicationIds: ["publication-01"],
+    relatedPublicationIds: [
+      "yang-2026-sub-safety-zones-elevators",
+      "peng-2025-horizontal-channel-width",
+      "jiang-2024-sub-safety-zone-site-selection",
+    ],
   },
   {
     id: "pedestrian-modelling",
@@ -24,16 +28,21 @@ export const researchThemes: ResearchTheme[] = [
     title: "Pedestrian Evacuation Modelling",
     shortTitle: "Evacuation Modelling",
     summary:
-      "Computational representations of pedestrian movement, interaction, and collective evacuation dynamics.",
+      "Computational models of pedestrian movement, interaction, panic behaviour, visibility, and fire-evacuation coupling.",
     question:
-      "Which behavioural mechanisms are essential for models to reproduce realistic movement and route-choice patterns?",
-    methods: ["Cellular automata", "Agent-based modelling", "Model calibration"],
+      "Which behavioural and environmental mechanisms are necessary to reproduce evacuation dynamics across fire, earthquake, smoke, and crowding scenarios?",
+    methods: ["Cellular automata", "FDS-coupled modelling", "Behavioural mechanism modelling"],
     figure: {
       src: "/images/research/pedestrian-modelling.jpg",
       alt: "Representative figure for pedestrian evacuation modelling",
       available: false,
     },
-    relatedPublicationIds: ["publication-02"],
+    relatedPublicationIds: [
+      "li-2024-karamay-fire-evacuation",
+      "li-2024-earthquake-emergency-avoidance",
+      "li-2024-fds-ca-trampling",
+      "huo-2022-obstacles-visual-view",
+    ],
   },
   {
     id: "underground-safety",
@@ -41,32 +50,40 @@ export const researchThemes: ResearchTheme[] = [
     title: "Underground Space / Metro Station Safety",
     shortTitle: "Underground Safety",
     summary:
-      "Evacuation and risk questions in metro stations and other spatially complex underground environments.",
+      "Evacuation dynamics, facilities, and spatial design in full-size metro stations and deep underground spaces.",
     question:
-      "How do constrained visibility, multi-level layouts, and bottlenecks influence evacuation performance and guidance design?",
-    methods: ["Scenario analysis", "Network modelling", "Safety assessment"],
+      "How do multi-level layouts, channels, elevators, staircases, and safe zones influence evacuation performance underground?",
+    methods: ["Full-scale experiments", "Spatial-layout analysis", "Evacuation performance assessment"],
     figure: {
       src: "/images/research/underground-safety.jpg",
-      alt: "Representative figure for underground-space safety",
+      alt: "Representative figure for underground-space and metro-station safety",
       available: false,
     },
-    relatedPublicationIds: [],
+    relatedPublicationIds: [
+      "li-2025-full-size-subway-station",
+      "yang-2026-sub-safety-zones-elevators",
+      "peng-2025-horizontal-channel-width",
+    ],
   },
   {
-    id: "vr-eye-tracking",
+    id: "vr-experiments",
     number: "04",
-    title: "VR & Eye-Tracking Experiments",
+    title: "VR & Evacuation Experiments",
     shortTitle: "Human Behaviour",
     summary:
-      "Controlled experiments for observing attention, decision-making, and movement in evacuation scenarios.",
+      "Immersive virtual-reality and full-scale experiments for observing emergency response and pedestrian evacuation dynamics.",
     question:
-      "How do people perceive guidance and environmental cues, and how can those observations improve behavioural models?",
-    methods: ["Virtual reality", "Eye tracking", "Behavioural experiments"],
+      "How do people respond to emergency conditions and underground environments, and how can experimental evidence improve evacuation models?",
+    methods: ["Immersive virtual reality", "Full-scale field experiments", "Behavioural response analysis"],
     figure: {
-      src: "/images/research/vr-eye-tracking.jpg",
-      alt: "Representative figure for VR and eye-tracking experiments",
+      src: "/images/research/vr-experiments.jpg",
+      alt: "Representative figure for virtual-reality and evacuation experiments",
       available: false,
     },
-    relatedPublicationIds: ["publication-03"],
+    relatedPublicationIds: [
+      "wang-2025-immersive-vr-underground",
+      "li-2025-full-size-subway-station",
+      "yang-2026-sub-safety-zones-elevators",
+    ],
   },
 ];

@@ -25,7 +25,7 @@ export default function ContactPage() {
       <section className="content-section surface">
         <div className="container contact-grid">
           <p className="contact-statement">
-            Interested in evacuation modelling, adaptive guidance, human behaviour, or underground-space safety?
+            Interested in pedestrian evacuation, computational modelling, experimental research, or underground-space safety?
           </p>
           <dl className="contact-list">
             {rows.map((row) => {

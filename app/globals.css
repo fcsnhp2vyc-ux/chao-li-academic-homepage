@@ -974,6 +974,18 @@ img {
   font-size: 11px;
 }
 
+.related-label strong {
+  color: var(--accent-dark);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.related-label ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
 .resources-lead {
   padding: clamp(34px, 6vw, 70px);
   border: 1px solid var(--line-dark);

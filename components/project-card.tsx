@@ -1,6 +1,11 @@
 import type { Project } from "@/data/types";
+import { publications } from "@/data/publications";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const relatedPublications = publications.filter((publication) =>
+    project.relatedPublicationIds.includes(publication.id),
+  );
+
   return (
     <article className="project-card" id={project.id}>
       <div className="project-number">P{String(index + 1).padStart(2, "0")}</div>
@@ -29,9 +34,16 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             </ul>
           </div>
         </div>
-        <p className="related-label">
-          Related publications: {project.relatedPublicationIds.length ? project.relatedPublicationIds.join(", ") : "None added yet"}
-        </p>
+        {relatedPublications.length ? (
+          <div className="related-label">
+            <strong>Related publications</strong>
+            <ul>
+              {relatedPublications.map((publication) => (
+                <li key={publication.id}>{publication.title}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </article>
   );

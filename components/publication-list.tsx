@@ -65,7 +65,7 @@ export function PublicationList({ items, compact = false }: { items: Publication
                   ))}
                 </div>
               ) : (
-                <p className="links-pending">Links will appear when publication data is added.</p>
+                <p className="links-pending">Publication links are being added.</p>
               )}
             </div>
           </article>

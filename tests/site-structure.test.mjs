@@ -37,7 +37,23 @@ test("SEO and public assets are version controlled", async () => {
     access(new URL("app/robots.ts", root)),
     access(new URL("public/og.png", root)),
     access(new URL("public/favicon.png", root)),
+    access(new URL("public/images/profile.jpg", root)),
+    access(new URL("public/cv/Chao_Li_CV.pdf", root)),
   ]);
+});
+
+test("resume content replaces the primary academic placeholders", async () => {
+  const [profile, publications, education] = await Promise.all([
+    readFile(new URL("data/profile.ts", root), "utf8"),
+    readFile(new URL("data/publications.ts", root), "utf8"),
+    readFile(new URL("data/education.ts", root), "utf8"),
+  ]);
+
+  assert.match(profile, /PhD Candidate in Architecture/);
+  assert.match(publications, /li-2025-full-size-subway-station/);
+  assert.match(education, /The University of Tokyo/);
+  assert.doesNotMatch(profile, /\[CURRENT ACADEMIC POSITION\]/);
+  assert.doesNotMatch(publications, /status: "Placeholder"/);
 });
 
 test("the runtime is independent of ChatGPT Sites", async () => {

@@ -73,10 +73,9 @@ Routine academic updates belong in `data/`; page components should not contain p
 
 Edit `data/profile.ts`:
 
-1. Replace the bracketed placeholders.
-2. Add real Google Scholar, ORCID, GitHub, and email values.
-3. Add `public/images/profile.jpg`.
-4. Set `profile.profilePhoto.available` to `true`.
+1. Update role, affiliation, biography, research statement, and email.
+2. Add real Google Scholar and ORCID values when available.
+3. Replace `public/images/profile.jpg` to update the portrait.
 
 Placeholder URLs are rendered as inactive labels rather than broken external links.
 
@@ -170,18 +169,14 @@ Vercel watches the `main` branch. Every push triggers a new deployment; a succes
 
 No authentication, database, CMS, or private access gate is included in the website. Vercel project protection must remain disabled for the production deployment so all visitors can access it without signing in.
 
-## Before publishing real content
+## Remaining optional content
 
-Replace the centralized placeholders listed in `data/content-needs.ts`:
+The résumé-derived academic content is already populated. Remaining gaps are centralized in `data/content-needs.ts`:
 
-- current position and affiliation;
-- research statement and biography;
-- profile photograph;
-- full education history;
-- publications and valid links;
-- projects, outputs, and figures;
-- academic profile URLs and email;
-- CV PDF;
-- awards, skills, research experience, and academic service.
+- Google Scholar and ORCID URLs;
+- publication DOI, article, PDF, code, data, and BibTeX links;
+- research and project figures;
+- public code, model, protocol, and dataset links;
+- award dates and issuing organizations not specified in the supplied résumé.
 
-No factual personal history has been invented in V0.1.
+Professional details were populated from the supplied résumé. Birthday, nationality, and telephone numbers are intentionally not published on the website.

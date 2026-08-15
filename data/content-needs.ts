@@ -1,11 +1,8 @@
 export const contentNeeds = [
-  "Current academic position and affiliation",
-  "Research statement and biography",
-  "Profile photograph",
-  "Education dates, institutions, and fields",
-  "Publication records and working links",
-  "Project descriptions, methods, outputs, and images",
-  "Google Scholar, ORCID, GitHub, and email",
-  "CV PDF and last-updated date",
-  "Awards, skills, research experience, and academic service",
+  "Google Scholar URL",
+  "ORCID URL",
+  "Publication DOI, article, PDF, code, data, and BibTeX links",
+  "Research and project figures",
+  "Public code, model, protocol, and dataset links",
+  "Award dates and issuing organizations not specified in the supplied résumé",
 ];
